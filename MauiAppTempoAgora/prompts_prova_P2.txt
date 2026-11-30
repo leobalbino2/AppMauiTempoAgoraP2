@@ -1,0 +1,37 @@
+PROMPTS UTILIZADOS NA AVALIAÇÃO P2 - PROGRAMAÇÃO PARA DISPOSITIVOS MÓVEIS II
+FATEC Jahu - 30/11/2026 - Prof. Me. Tiago Antonio da Silva
+Ferramenta de IA: Claude (Anthropic)
+
+Contexto: antes da prova eu já tinha enviado pra IA os códigos dos apps feitos em aula
+------------------------------------------------------------
+PROMPT 1 (10:08) - print da tela do Gerenciador de Pacotes NuGet
+------------------------------------------------------------
+[Imagem: busca no NuGet mostrando Microsoft.Data.SqlClient, SQLitePCLRaw.core,
+Microsoft.EntityFrameworkCore.SqlServer, SQLitePCLRaw.lib.e_sqlite3 e
+SQLitePCLRaw.bundle_e_sqlite3, sem aparecer o sqlite-net-pcl]
+
+qual destes é o correto para instalar no meu projeto ?
+
+------------------------------------------------------------
+PROMPT 2 (10:16) - lista de erros do Visual Studio
+------------------------------------------------------------
+Gravidade	Código	Descrição	Arquivo	Linha
+Aviso	XLS1111	"ViewCell" está obsoleto	Views\ListaConsultas.xaml	49
+Erro	CS0246	O nome do tipo ou do namespace "Newtonsoft" não pode ser encontrado	Services\DataService.cs	2
+Erro	CS0246	O nome do tipo ou do namespace "JObject" não pode ser encontrado	Services\DataService.cs	33
+Erro	CS0103	O nome "JObject" não existe no contexto atual	Services\DataService.cs	33
+Aviso	XLS1111	"ListView" está obsoleto	Views\BuscaConsultas.xaml	31
+Aviso	XLS1111	"ViewCell" está obsoleto	Views\BuscaConsultas.xaml	36
+Aviso	XLS1111	"ListView" está obsoleto	Views\ListaConsultas.xaml	30
+
+------------------------------------------------------------
+PROMPT 3 (10:21) - print do alerta do app
+------------------------------------------------------------
+[Imagem: alerta "Erro: Permissão de Localização -
+LocationWhenInUse permission was not granted: Denied"]
+
+------------------------------------------------------------
+PROMPT 4 (10:30)
+------------------------------------------------------------
+O botão de adicionar e buscar some após consultar uma cidade e depois voltar pra tela inicial, como posso arruma-lo ?
+

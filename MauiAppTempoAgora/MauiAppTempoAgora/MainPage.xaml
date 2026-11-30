@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppTempoAgora.MainPage"
+             Title="Nova Consulta">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, Auto, *">
+        <Button Grid.Row="0"
+                Text="Obter minha localização"
+                Margin="10, 10, 10, 0"
+                Clicked="Button_Clicked_Localizacao" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*, Auto" ColumnSpacing="10" Margin="10">
+            <Entry Grid.Column="0" x:Name="txt_cidade" Placeholder="Qual cidade ?" />
+            <Button Grid.Column="1" Text="Pesquisar" Clicked="Button_Clicked_Previsao" />
+        </Grid>
+
+        <!-- mensagens tipo "salvo no historico" ou a localizacao -->
+        <Label Grid.Row="2" x:Name="lbl_status" Margin="10, 0" FontSize="12" />
+
+        <!-- cartao que muda de cor e texto conforme a previsao (requisito 2) -->
+        <Border Grid.Row="3"
+                x:Name="brd_previsao"
+                IsVisible="False"
+                Margin="10"
+                Padding="10"
+                StrokeShape="RoundRectangle 10">
+
+            <Grid ColumnDefinitions="110, *" ColumnSpacing="10">
+                <Image Grid.Column="0"
+                       x:Name="img_icone"
+                       HeightRequest="100"
+                       WidthRequest="100"
+                       VerticalOptions="Start" />
+
+                <VerticalStackLayout Grid.Column="1" Spacing="5">
+                    <Label x:Name="lbl_resumo" FontSize="18" FontAttributes="Bold" />
+                    <Label x:Name="lbl_previsao" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <WebView Grid.Row="4" x:Name="wv_mapa" />
+    </Grid>
+
+</ContentPage>

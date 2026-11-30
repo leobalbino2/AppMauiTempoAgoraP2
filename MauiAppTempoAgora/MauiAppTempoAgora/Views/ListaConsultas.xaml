@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiAppTempoAgora.Models"
+             x:Class="MauiAppTempoAgora.Views.ListaConsultas"
+             Title="Histórico de Consultas">
+
+    <Grid RowDefinitions="Auto, Auto, *" RowSpacing="5" Padding="0, 10, 0, 0">
+
+        <!-- menu de nova consulta -->
+        <Grid Grid.Row="0" ColumnDefinitions="*, *" ColumnSpacing="10" Margin="10, 0">
+            <Button Grid.Column="0"
+                    Text="Nova Consulta"
+                    Clicked="ToolbarItem_Clicked_NovaConsulta" />
+            <Button Grid.Column="1"
+                    Text="Buscar"
+                    Clicked="ToolbarItem_Clicked_Buscar" />
+        </Grid>
+
+        <Label Grid.Row="1"
+               Margin="10, 0"
+               FontSize="12"
+               Text="Clique com o botão direito para remover." />
+
+        <!-- ListView com o historico (requisito 4) -->
+        <ListView Grid.Row="2"
+                  x:Name="lst_consultas"
+                  HasUnevenRows="True"
+                  SeparatorVisibility="None"
+                  IsPullToRefreshEnabled="True"
+                  Refreshing="lst_consultas_Refreshing">
+
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:Tempo">
+                    <ViewCell>
+
+                        <!-- menu de contexto pra remover do banco (requisito 5) -->
+                        <ViewCell.ContextActions>
+                            <MenuItem Text="Remover"
+                                      IsDestructive="True"
+                                      Clicked="MenuItem_Clicked_Remover" />
+                        </ViewCell.ContextActions>
+
+                        <Border Margin="10, 5"
+                                Padding="10"
+                                StrokeShape="RoundRectangle 10"
+                                BackgroundColor="{Binding CorFundo}">
+
+                            <Grid ColumnDefinitions="70, *, Auto" ColumnSpacing="10">
+                                <Image Grid.Column="0"
+                                       Source="{Binding IconeUrl}"
+                                       HeightRequest="70"
+                                       WidthRequest="70" />
+
+                                <VerticalStackLayout Grid.Column="1"
+                                                     VerticalOptions="Center"
+                                                     Spacing="2">
+                                    <Label Text="{Binding cidade}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="{Binding CorTexto}" />
+                                    <Label Text="{Binding Resumo}"
+                                           TextColor="{Binding CorTexto}" />
+                                    <Label Text="{Binding description}"
+                                           FontSize="12"
+                                           TextColor="{Binding CorTexto}" />
+                                    <Label Text="{Binding data_consulta, StringFormat='{0:dd/MM/yyyy HH:mm}'}"
+                                           FontSize="12"
+                                           TextColor="{Binding CorTexto}" />
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="2"
+                                       VerticalOptions="Center"
+                                       FontSize="22"
+                                       FontAttributes="Bold"
+                                       Text="{Binding temp, StringFormat='{0:0}°C'}"
+                                       TextColor="{Binding CorTexto}" />
+                            </Grid>
+                        </Border>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</ContentPage>

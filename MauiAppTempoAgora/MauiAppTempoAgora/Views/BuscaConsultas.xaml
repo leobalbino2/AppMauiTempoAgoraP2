@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiAppTempoAgora.Models"
+             x:Class="MauiAppTempoAgora.Views.BuscaConsultas"
+             Title="Buscar Consultas">
+
+    <Grid RowDefinitions="Auto, *" RowSpacing="10" Padding="0, 10, 0, 0">
+
+        <!-- filtros da busca (requisito 3) -->
+        <VerticalStackLayout Grid.Row="0" Spacing="5" Margin="10, 0">
+            <Label Text="Cidade:" />
+            <Entry x:Name="txt_cidade" Placeholder="Deixe vazio para buscar todas" />
+
+            <Label Text="Data e hora inicial:" />
+            <HorizontalStackLayout Spacing="10">
+                <DatePicker x:Name="dtpck_inicio" Format="dd/MM/yyyy" />
+                <TimePicker x:Name="tmpck_inicio" Format="HH:mm" />
+            </HorizontalStackLayout>
+
+            <Label Text="Data e hora final:" />
+            <HorizontalStackLayout Spacing="10">
+                <DatePicker x:Name="dtpck_fim" Format="dd/MM/yyyy" />
+                <TimePicker x:Name="tmpck_fim" Format="HH:mm" />
+            </HorizontalStackLayout>
+
+            <Button Text="Buscar" Clicked="Button_Clicked_Buscar" Margin="0, 10, 0, 0" />
+        </VerticalStackLayout>
+
+        <!-- resultado da busca -->
+        <ListView Grid.Row="1"
+                  x:Name="lst_resultado"
+                  HasUnevenRows="True"
+                  SeparatorVisibility="None">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:Tempo">
+                    <ViewCell>
+                        <Border Margin="10, 5"
+                                Padding="10"
+                                StrokeShape="RoundRectangle 10"
+                                BackgroundColor="{Binding CorFundo}">
+
+                            <Grid ColumnDefinitions="70, *, Auto" ColumnSpacing="10">
+                                <Image Grid.Column="0"
+                                       Source="{Binding IconeUrl}"
+                                       HeightRequest="70"
+                                       WidthRequest="70" />
+
+                                <VerticalStackLayout Grid.Column="1"
+                                                     VerticalOptions="Center"
+                                                     Spacing="2">
+                                    <Label Text="{Binding cidade}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="{Binding CorTexto}" />
+                                    <Label Text="{Binding Resumo}"
+                                           TextColor="{Binding CorTexto}" />
+                                    <Label Text="{Binding description}"
+                                           FontSize="12"
+                                           TextColor="{Binding CorTexto}" />
+                                    <Label Text="{Binding data_consulta, StringFormat='{0:dd/MM/yyyy HH:mm}'}"
+                                           FontSize="12"
+                                           TextColor="{Binding CorTexto}" />
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="2"
+                                       VerticalOptions="Center"
+                                       FontSize="22"
+                                       FontAttributes="Bold"
+                                       Text="{Binding temp, StringFormat='{0:0}°C'}"
+                                       TextColor="{Binding CorTexto}" />
+                            </Grid>
+                        </Border>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</ContentPage>
